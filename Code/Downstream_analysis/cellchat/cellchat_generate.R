@@ -31,7 +31,7 @@ cell_chat_obj <- function(seurat_obj,name_obj){
   meta$patient_id<-seurat_obj@meta.data$Patient_id
   meta$phase<-seurat_obj@meta.data$Phase_menstrual_reduced
   cellchat <- addMeta(cellchat, meta = meta, meta.name = "labels")
-  #cellchat <- setIdent(cellchat, ident.use = "labels") # set "labels" as default cell identity
+  cellchat <- setIdent(cellchat, ident.use = "labels") # set "labels" as default cell identity
   levels(cellchat@idents) # show factor levels of the cell labels
   
   

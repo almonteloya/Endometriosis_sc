@@ -4,7 +4,7 @@ Note: After sub-setting cells and filtering, the output is three extra seurat ob
 
 * All cells (broad cell types)
 
-* Only stromal cells and VSM (subset)
+* only Mesynchemal (subset)
 
 * Only epithelial cells (subset)
 

@@ -75,12 +75,11 @@ See: Code/Downstream_analysis/SingleR
 
 #### Specific cell type annotation:
 
-**Stromal Fibroblast**:  See: Code/Downstream_analysis/subset_cells/Stromal_VSM
+**Mesynchemal**:  See: Code/Downstream_analysis/subset_cells/Stromal_VSM
 
 **Epithelial**:  See: Code/Downstream_analysis/subset_cells/Epithelial
 
 **Immune**:  See: Code/Downstream_analysis/subset_cells/Immune
-
 
 
 #### Differential gene expression 
@@ -106,3 +105,15 @@ See: Code/Downstream_analysis/cellchat/
 #### Plots and visualization:
 
 Code/Downstream_analysis/Plots/
+
+#### Decoupler
+
+Code/Downstream_analysis/decoupler/
+
+#### methylation
+
+Code/Downstream_analysis/methylation/
+
+#### extra_analysis
+
+Code/Downstream_analysis/extra_analysis/
