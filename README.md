@@ -2,13 +2,17 @@
 
 ### Getting Started
 
-**Data**: 10x Single-cell RNA-seq endometrium tissue samples. From patients with endometriosis, patients with fibroids and pristine controls. 
+
+**Data**: 10x Single-cell RNA-seq endometrium tissue samples. From patients with endometriosis, patients with fibroid and other pelvic pathologies and pristine (healthy) controls. 
 
 This repository included the instruction for the prepossessing of the data and code for downstream analysis. Each pool containg a single library. 
 
+**Repository structure**:
+We divided the repository in two: 
+* Integration: Pre-processing, harmony integration
+* Downstream analysis: Annotation, cell type subsetting,  DEG, GSEA, cell communication and figure generation. 
 
 ## Preprocessing: 
-
 
 #### Generation of count matrix:
 
@@ -43,77 +47,3 @@ Based on this metadata was assigned: Patient_id, disease_condition and menstrual
 
 13 Seurat objects, each one with: raw counts, normalization, scaling. PCA and UMAP reductions. 
 
-
-### Integration:
-
-
-#### Second Filtering: 
-
-We filtered for cells with high mitochondrial content and samples ambiguously assigned by Freemuxlet
-
-Please see: Code/Integration/Filter_pools/
-
-
-Note: We conducted an exploration using DoubletFinder; however, the cells identified as doublets were determined to be immune cells of interest, which led to the decision not to employ this method. 
-Instead we used FindMarkers and filtered clusters which top markers were mitochondrial genes. 
-
-
-#### Harmony integration: 
-
-Samples were merged and intefrated via harmony. Dimensionality reduction and clustering at different resolutions was performed. We performed another round of filtering. 
-
-Please see: Code/Integration/Harmony_integration.R
-
-## Downstream analysis:
-
-
-#### Broad annotation: 
-
-Broad annotation base on: Single-cell transcriptomic atlas of the human endometrium during the menstrual cycle (2020) by Wanxin et al.
-
-See: Code/Downstream_analysis/SingleR
-
-#### Specific cell type annotation:
-
-**Mesynchemal**:  See: Code/Downstream_analysis/subset_cells/Stromal_VSM
-
-**Epithelial**:  See: Code/Downstream_analysis/subset_cells/Epithelial
-
-**Immune**:  See: Code/Downstream_analysis/subset_cells/Immune
-
-
-#### Differential gene expression 
-
-See: Code/Downstream_analysis/DEG_analysis/
-
-#### Differential abundace:
-
-
-See: Code/Downstream_analysis/Differential_abundace_boxplot/
-
-#### Pathway enrichment:
-
-
-See: Code/Downstream_analysis/GSEA_analysis/
-
-
-#### Cell communication:
-
-
-See: Code/Downstream_analysis/cellchat/
-
-#### Plots and visualization:
-
-Code/Downstream_analysis/Plots/
-
-#### Decoupler
-
-Code/Downstream_analysis/decoupler/
-
-#### methylation
-
-Code/Downstream_analysis/methylation/
-
-#### extra_analysis
-
-Code/Downstream_analysis/extra_analysis/
