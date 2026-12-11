@@ -114,3 +114,9 @@ pdf(paste0(dir_out,"Progenic_results.pdf"),
     width = 11,height = 5)
 bplot
 dev.off()
+
+source_data_out="/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/Source_Data/Supplemental/"
+write.csv(combined_results %>% 
+            select(menstrual_phase,s_factor,delta),
+          file = paste0(source_data_out, "SFig26A.csv"),
+          row.names = FALSE,quote = F)

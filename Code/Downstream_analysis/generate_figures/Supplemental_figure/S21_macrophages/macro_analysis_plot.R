@@ -9,11 +9,24 @@ dir_out <- '/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/reviews/mac
 dir.create(dir_out)
 
 
-S_object <- readRDS(file = paste0(dir_in,"myeloid_res03_0317.rds"))
+filter_c <- readRDS(file = paste0(dir_in,"myeloid_res03_0317.rds"))
 
 pdf(paste0(dir_out,"UMAP.pdf"))
-dittoDimPlot(filter_c, "seurat_clusters",  color.panel = dittoColors()[c(17,5,6,7,8,9,10,11)]) 
+pl=(dittoDimPlot(filter_c, "seurat_clusters",  color.panel = dittoColors()[c(17,5,6,7,8,9,10,11)]))
 dev.off()
+
+source_data_out="/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/Source_Data/Supplemental/"
+# Extract data from the first ggplot layer
+df <- ggplot2::get_layer_data(pl, 1)
+
+# Inspect coordinates and cluster assignments
+head(df)
+
+# Check available columns
+colnames(df)
+write.csv(df,
+          file = paste0(source_data_out, "SFig21A.csv"),
+          row.names = FALSE,quote = F)
 
 pdf(paste0(dir_out,"UMAP2.pdf"))
 dittoDimPlot(filter_c, "seurat_clusters",  color.panel = dittoColors()[c(17,5,6,7,8,9,10,11)],legend.show = F) 
@@ -41,7 +54,7 @@ genes <- c( folr2, cd2,classical_mono, prolif,CXCL3_macro,non_classical,SSp1)
 Idents(S_object)=S_object$seurat_clusters
 
 pdf(paste0(dir_out,"dotplot.pdf"),height = 4, width =8)
-print(DotPlot(S_object, features = unique(genes), dot.scale = 6) +
+pl2=(DotPlot(S_object, features = unique(genes), dot.scale = 6) +
         scale_color_gradient2(low = "blue", mid = "white", high = "red") +
         guides(color = guide_colorbar(title = "Relative Expression")) +
         theme(axis.text.x = element_text(size = 8, angle = 90, vjust =.5, hjust = 0.3))  +
@@ -50,6 +63,11 @@ print(DotPlot(S_object, features = unique(genes), dot.scale = 6) +
           legend.text  = element_text(size = 12),
         ))
 dev.off()
+
+
+write.csv(pl2$data,
+          file = paste0(source_data_out, "SFig21B.csv"),
+          row.names = FALSE,quote = F)
 
 ### Now only control and disease
 

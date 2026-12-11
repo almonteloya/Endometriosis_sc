@@ -50,17 +50,14 @@ markers=c(gland_PE,glandular,
           muc,SR)
 pdf(paste0(dir_out,"epithelial_markers.pdf"),height =4, width=12)
 
-print(
+p1=(
   DotPlot(
     S_object,
     features = unique(markers),
     dot.scale = 6,
     scale = TRUE,
     cols = c("yellow", "red")
-  ) +
-    theme(
-      axis.text.x = element_text(
-        size = 15,
+  ) + theme( axis.text.x = element_text(   size = 15,
         angle = 90,
         vjust = 0.5,
         hjust = 1
@@ -77,5 +74,11 @@ print(
       oob = scales::squish
     )
 )
+print(p1)
 dev.off()
+write.csv(p1$data, 
+          file = paste0(source_data_out, "Fig4E.csv"),
+          row.names = FALSE,quote = F)
+
+
 

@@ -112,33 +112,19 @@ melted_df_sec <- reshape2::melt(
 
 # ============================================================
 # Remove phase-specific suffix from celltype
-#
-# Example:
-# HSP-stromal-fibroblast_proliferative_DEG.RDS
-#                       ↓
-# HSP-stromal-fibroblast
-#
-# HSP-stromal-fibroblast_secretory_DEG.RDS
-#                       ↓
-# HSP-stromal-fibroblast
-# ============================================================
 
 melted_df_pro$celltype <- sub(
   "_proliferative_DEG\\.RDS$",
-  "",
-  melted_df_pro$celltype
-)
+  "", melted_df_pro$celltype)
 
 melted_df_sec$celltype <- sub(
   "_secretory_DEG\\.RDS$",
-  "",
-  melted_df_sec$celltype
-)
+  "",melted_df_sec$celltype)
 
 
 
 # ============================================================
-# Get all cell types from BOTH datasets
+# Get all cell types from both datasets
 # ============================================================
 
 all_celltypes <- union(
@@ -171,14 +157,8 @@ melted_df_pro <- melted_df_pro %>%
 
 
 # ============================================================
-# Define ONE common cell-type order
+# Define cell-type order
 # ============================================================
-
-#celltype_order <- c()
-
-
-# If there are any additional cell types that were not
-# explicitly included above, add them at the end
 
 # celltype_order <- c(celltype_order, setdiff(all_celltypes, celltype_order))
 

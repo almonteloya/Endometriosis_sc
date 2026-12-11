@@ -5,9 +5,9 @@ library(spatstat.core)
 library(Seurat)
 library(dittoSeq)
 library(dplyr)
-
-dir_in='~/seurat_objects/'
-dir_out<- '~/markers/'
+ 
+dir_in='/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/seurat_objects/'
+dir_out<- '/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/reviews/markers/'
 
 dir.create(dir_out)
 s_obj = readRDS(file=paste0(dir_in,"merged_data_celltype_all_2025.RDS"))
@@ -55,7 +55,6 @@ DotPlot( s_obj, features=All_markers,cols = c("yellow", "red")) +
 dev.off()
 
 
-
 pdf(paste0(dir_out,"Markers_broad3.pdf"),height = 4,width=9)
 DotPlot( s_obj, features=All_markers,  scale = TRUE) + 
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)) +
@@ -74,3 +73,27 @@ DotPlot( s_obj, features=All_markers,  scale = TRUE) +
     oob = scales::squish   
   )
 dev.off()
+
+
+p <- DotPlot( s_obj, features=All_markers,  scale = TRUE) + 
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)) +
+  theme(
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 14),  # Increase font size for x-axis text
+    axis.text.y = element_text(size = 16),  # Increase font size for y-axis text
+    axis.title = element_text(size = 16),   # Increase font size for axis titles
+    plot.title = element_text(size = 16)    # Increase font size for plot title
+  ) +
+  scale_color_gradient2(
+    low = "blue",
+    mid = "white",
+    high = "red",
+    midpoint = 0,
+    limits = c(-2, 2),
+    oob = scales::squish   )
+
+dotplot_data <- p$data
+
+source_data_out="/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/Source_Data/"
+write.csv(dotplot_data, 
+          file = paste0(source_data_out, "Fig2B.csv"),
+          row.names = FALSE,quote = F)

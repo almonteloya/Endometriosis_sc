@@ -24,6 +24,8 @@ net <- net.diff
 print(net)
 write.csv(as.data.frame(net),file ="~/proliferative_matrix.csv",
           quote = F,col.names = T, row.names = T)
+
+net=as.matrix(read.csv("~/project_endo/10x/merged_XREP/Fix2025/cellchat/secretory_matrix.csv",row.names = 1))
 net[abs(net) < stats::quantile(abs(net), probs = 1 - 1)] <- 0
 
 
@@ -86,11 +88,15 @@ pl <- ggplot(long_table, aes(
   ))
 
 
-pdf("/~/barplot_secretory.pdf",width = 8)
+pdf("/~/barplot_prolif.pdf",width = 8)
 print(pl)
 dev.off()
 
 
 
 
-pl
+source_data_out="/krummellab/data1/immunox/XREP1a/10x/merged_XREP/Fix2025/Source_Data/Supplemental/"
+write.csv(pl$data,
+          file = paste0(source_data_out, "SFig24A.csv"),
+          row.names = FALSE,quote = F)
+dev.off()
